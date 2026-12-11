@@ -299,6 +299,11 @@
 </style>
 <style>
   /* Free-guide CTA: secondary to the £29 CTA, inherits page text colour so it works on light and dark layouts */
+  .free-preview-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #EAF3DE; border-radius: 4px; padding: 20px 24px; margin: 32px 0; }
+  .free-preview-top p { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.5; color: #0A0A0A; margin: 0; }
+  .free-preview-top .btn-free-preview-top { flex-shrink: 0; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; line-height: 1.2; color: #F5F5F0; background: #4A6741; padding: 15px 22px; border-radius: 2px; text-align: center; text-decoration: none; transition: background 0.2s; }
+  .free-preview-top .btn-free-preview-top:hover { background: #3B5334; }
+  @media (max-width: 600px) { .free-preview-top { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px 20px; } }
   .free-guide-cta { border: 1px solid rgba(125,138,110,0.45); border-radius: 4px; padding: 32px; margin: 48px 0; text-align: center; color: inherit; }
   .free-guide-cta h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 26px; line-height: 1.25; margin: 0 0 12px; color: inherit; }
   .free-guide-cta p { font-size: 15px; line-height: 1.7; margin: 0 auto 20px; max-width: 520px; opacity: 0.75; color: inherit; }
@@ -356,6 +361,12 @@ if (localStorage.getItem('paxa_cookie_consent') === 'accepted') {
   <a href="/blog/" class="blog-back">← Back to all posts</a>
 
   <p class="blog-lead" style="margin-top: 40px;">Most separation anxiety advice focuses on what to do. Almost none of it focuses on what to stop. If you have been working on this for weeks — or months — and your dog is not improving, the problem is unlikely to be your dog. The more probable explanation is that you are unknowingly doing things that actively maintain or worsen the anxiety response. The mistakes below are not obscure. They are the most common approaches owners try. And nearly all of them, neurologically speaking, make the situation worse.</p>
+
+  <!-- FREE PREVIEW CTA (top) -->
+  <div class="free-preview-top">
+    <p>Days 1 and 2 of the PAXA Solo protocol are free. Try the method with your own dog first.</p>
+    <a href="https://paxapet.gumroad.com/l/PAXA_Free_2Days" target="_blank" class="btn-free-preview-top">Get Days 1 &amp; 2 free →</a>
+  </div>
 
   <figure class="blog-figure">
     <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=720&h=420&fit=crop&auto=format&q=80" alt="Dog sitting alone near a front door showing signs of separation anxiety" loading="lazy" width="720" height="420" style="width:100%;border-radius:8px;display:block;">

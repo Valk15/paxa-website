@@ -441,6 +441,11 @@ if (localStorage.getItem('paxa_cookie_consent') === 'accepted') {
 </style>
 <style>
   /* Free-guide CTA: secondary to the £29 CTA, inherits page text colour so it works on light and dark layouts */
+  .free-preview-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: #EAF3DE; border-radius: 4px; padding: 20px 24px; margin: 32px 0; }
+  .free-preview-top p { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.5; color: #0A0A0A; margin: 0; }
+  .free-preview-top .btn-free-preview-top { flex-shrink: 0; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500; line-height: 1.2; color: #F5F5F0; background: #4A6741; padding: 15px 22px; border-radius: 2px; text-align: center; text-decoration: none; transition: background 0.2s; }
+  .free-preview-top .btn-free-preview-top:hover { background: #3B5334; }
+  @media (max-width: 600px) { .free-preview-top { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px 20px; } }
   .free-guide-cta { border: 1px solid rgba(125,138,110,0.45); border-radius: 4px; padding: 32px; margin: 48px 0; text-align: center; color: inherit; }
   .free-guide-cta h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 26px; line-height: 1.25; margin: 0 0 12px; color: inherit; }
   .free-guide-cta p { font-size: 15px; line-height: 1.7; margin: 0 auto 20px; max-width: 520px; opacity: 0.75; color: inherit; }
@@ -490,6 +495,12 @@ if (localStorage.getItem('paxa_cookie_consent') === 'accepted') {
   >
 
   <p class="blog-lead" style="margin-top: 0;">Every owner of a dog with separation anxiety eventually reaches the same moment: they have tried the Kong, the calming spray, the DAP diffuser, the "just ignore it" advice — and none of it has moved the needle. What they have not tried is the one approach that the research consistently supports. Systematic desensitisation. A structured, methodical protocol that works by rewiring the neurological response — not masking it.</p>
+
+  <!-- FREE PREVIEW CTA (top) -->
+  <div class="free-preview-top">
+    <p>Days 1 and 2 of the PAXA Solo protocol are free. Try the method with your own dog first.</p>
+    <a href="https://paxapet.gumroad.com/l/PAXA_Free_2Days" target="_blank" class="btn-free-preview-top">Get Days 1 &amp; 2 free →</a>
+  </div>
 
   <p>This is not a list of tips. It is the actual protocol — the same framework used by certified separation anxiety trainers (CSATs) — explained precisely enough that you can apply it with your own dog, starting today.</p>
 
