@@ -498,7 +498,6 @@ if (localStorage.getItem('paxa_cookie_consent') === 'accepted') {
   .progress-table td:first-child {
     color: var(--bone);
     font-weight: 400;
-    white-space: nowrap;
   }
   .progress-table td.on-track {
     color: var(--sage-mid);
@@ -647,7 +646,13 @@ if (localStorage.getItem('paxa_cookie_consent') === 'accepted') {
     .week-item { grid-template-columns: 72px 1fr; }
     .week-item:not(:last-child)::before { left: 36px; }
     .article-cta { padding: 32px 24px; }
-    .progress-table { font-size: 13px; }
+    .progress-table, .progress-table tbody, .progress-table tr, .progress-table td { display: block; }
+    .progress-table thead { display: none; }
+    .progress-table tr { padding: 16px 0; border-bottom: 1px solid rgba(245,245,240,0.08); }
+    .progress-table tr:last-child { border-bottom: none; }
+    .progress-table td { padding: 3px 0; border-bottom: none; font-size: 15px; }
+    .progress-table td:nth-child(2)::before { content: "Likely cause: "; }
+    .progress-table td:nth-child(3)::before { content: "Correction: "; }
   }
 </style>
 <style>
@@ -841,7 +846,7 @@ if (localStorage.getItem('paxa_cookie_consent') === 'accepted') {
 
     <figure class="article-image">
       <img
-        src="https://images.unsplash.com/photo-1601758174493-45d0a4d2e7cf?w=740&q=80&auto=format&fit=crop"
+        src="/images/calm-dog-resting.jpg"
         alt="Calm dog resting peacefully — the goal of separation anxiety treatment"
         loading="lazy"
         width="740"

@@ -371,8 +371,16 @@
     .blog-body { padding: 48px 20px 64px; }
     .blog-body h2 { font-size: 24px; }
     .blog-cta-box { padding: 36px 24px; }
-    .comparison-table { font-size: 13px; }
-    .comparison-table th, .comparison-table td { padding: 10px 12px; }
+    .comparison-table, .comparison-table tbody, .comparison-table tr, .comparison-table td { display: block; }
+    .comparison-table { font-size: 15px; }
+    .comparison-table thead { display: none; }
+    .comparison-table tr { border: 1px solid rgba(10,10,10,0.08); margin-bottom: 14px; padding: 14px 16px; }
+    .comparison-table td { padding: 5px 0; border: none; }
+    .comparison-table tr:nth-child(even) td { background: none; }
+    .comparison-table .marker { white-space: normal; }
+    .comparison-table td:nth-child(2)::before, .comparison-table td:nth-child(3)::before { display: block; font-size: 13px; font-weight: 500; color: var(--ink); }
+    .comparison-table td:nth-child(2)::before { content: "Separation anxiety"; }
+    .comparison-table td:nth-child(3)::before { content: "Boredom"; }
   }
 </style>
 <style>
