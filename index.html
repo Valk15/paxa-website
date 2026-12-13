@@ -10,18 +10,37 @@
 <meta name="theme-color" content="#0A0A0A">
 <!-- Analytics and marketing scripts load only after cookie consent -->
 <script>
-function paxaLoadAnalytics() {
-  // Google Analytics 4
+/* Analytics: Google Consent Mode v2. GA4 loads with consent denied by
+   default (cookieless pings); full measurement + Klaviyo only after
+   the visitor accepts cookies. Gumroad clicks are tracked either way. */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+gtag('js', new Date());
+gtag('config', 'G-E6VF2S1GQX');
+(function() {
   var ga = document.createElement('script');
   ga.async = true;
   ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-E6VF2S1GQX';
   document.head.appendChild(ga);
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  window.gtag = gtag;
-  gtag('js', new Date());
-  gtag('config', 'G-E6VF2S1GQX');
-  // Klaviyo
+})();
+var paxaKlaviyoLoaded = false;
+function paxaLoadAnalytics() {
+  gtag('consent', 'update', {
+    'ad_storage': 'granted',
+    'ad_user_data': 'granted',
+    'ad_personalization': 'granted',
+    'analytics_storage': 'granted'
+  });
+  if (paxaKlaviyoLoaded) return;
+  paxaKlaviyoLoaded = true;
   var kl = document.createElement('script');
   kl.async = true;
   kl.type = 'text/javascript';
@@ -32,6 +51,23 @@ function paxaLoadAnalytics() {
 if (localStorage.getItem('paxa_cookie_consent') === 'accepted') {
   paxaLoadAnalytics();
 }
+document.addEventListener('click', function(e) {
+  var a = e.target.closest ? e.target.closest('a[href*="gumroad.com/l/"]') : null;
+  if (!a) return;
+  var product = a.href.indexOf('PAXA_Free') !== -1 ? 'free_2days'
+    : a.href.indexOf('PAXA-Fireworks') !== -1 ? 'fireworks'
+    : a.href.indexOf('PAXA-Solo') !== -1 ? 'solo' : 'other';
+  gtag('event', 'gumroad_click', {
+    'product': product,
+    'link_url': a.href,
+    'page_path': window.location.pathname
+  });
+});
+window.addEventListener('klaviyoForms', function(e) {
+  if (e.detail && e.detail.type === 'submit') {
+    gtag('event', 'generate_lead', {'method': 'klaviyo_form'});
+  }
+});
 </script>
 <meta name="description" content="PAXA Solo is a 30-day behavioural protocol for dogs with separation anxiety. Built on systematic desensitisation. Not treats. Not guesswork. A system that works.">
 <link rel="canonical" href="https://paxapet.co.uk/">
@@ -421,8 +457,9 @@ if (localStorage.getItem('paxa_cookie_consent') === 'accepted') {
 <div class="email-capture">
   <p class="email-capture-eyebrow">Free 2-Day Preview</p>
   <h2 class="email-capture-title">Try it before<br>you <em>commit.</em></h2>
-  <p class="email-capture-subtitle">Get Day 1 and Day 2 of the PAXA Solo protocol delivered free to your inbox. See if the science works for your dog before you buy. Or <a href="https://paxapet.gumroad.com/l/PAXA_Free_2Days" target="_blank" style="color:var(--sage-mid);text-decoration:none;font-weight:400;">download Days 1 &amp; 2 free instantly — no email needed</a>.</p>
+  <p class="email-capture-subtitle">Get Day 1 and Day 2 of the PAXA Solo protocol delivered free to your inbox. See if the science works for your dog before you buy. Or download <a href="/downloads/PAXA_Free_Day1_Preview.pdf" style="color:var(--sage-mid);text-decoration:underline;">Day 1</a> and <a href="/downloads/PAXA_Free_Day2_Preview.pdf" style="color:var(--sage-mid);text-decoration:underline;">Day 2</a> free instantly — no email needed.</p>
   <div class="klaviyo-form-VqnERy"></div>
+  <p class="free-direct">Prefer no email? Download <a href="/downloads/PAXA_Free_Day1_Preview.pdf">Day 1 (PDF)</a> and <a href="/downloads/PAXA_Free_Day2_Preview.pdf">Day 2 (PDF)</a> directly.</p>
   <p class="email-capture-note">No spam. Unsubscribe any time.</p>
 </div>
 
@@ -725,7 +762,8 @@ document.addEventListener('keydown', function(e) {
       <h2 class="popup-title">Before you go —<br><em>try it free.</em></h2>
       <p class="popup-body">Get Day 1 &amp; Day 2 of the PAXA protocol delivered to your inbox. See results before you spend a penny.</p>
       <div class="klaviyo-form-VqnERy"></div>
-      <p style="margin-top:12px;font-size:12px;font-weight:300;color:rgba(10,10,10,0.45);">Or <a href="https://paxapet.gumroad.com/l/PAXA_Free_2Days" target="_blank" style="color:var(--sage);text-decoration:none;">download free instantly — no email needed</a>.</p>
+  <p class="free-direct">Prefer no email? Download <a href="/downloads/PAXA_Free_Day1_Preview.pdf">Day 1 (PDF)</a> and <a href="/downloads/PAXA_Free_Day2_Preview.pdf">Day 2 (PDF)</a> directly.</p>
+      <p style="margin-top:12px;font-size:12px;font-weight:300;color:rgba(10,10,10,0.45);">Or download <a href="/downloads/PAXA_Free_Day1_Preview.pdf" style="color:var(--sage-mid);text-decoration:underline;">Day 1</a> and <a href="/downloads/PAXA_Free_Day2_Preview.pdf" style="color:var(--sage-mid);text-decoration:underline;">Day 2</a> free instantly — no email needed.</p>
     </div>
   </div>
 </div>

@@ -314,20 +314,64 @@
 
 <!-- Analytics -->
 <script>
-function paxaLoadAnalytics() {
+/* Analytics: Google Consent Mode v2. GA4 loads with consent denied by
+   default (cookieless pings); full measurement + Klaviyo only after
+   the visitor accepts cookies. Gumroad clicks are tracked either way. */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+gtag('js', new Date());
+gtag('config', 'G-E6VF2S1GQX');
+(function() {
   var ga = document.createElement('script');
   ga.async = true;
   ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-E6VF2S1GQX';
   document.head.appendChild(ga);
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  window.gtag = gtag;
-  gtag('js', new Date());
-  gtag('config', 'G-E6VF2S1GQX');
+})();
+var paxaKlaviyoLoaded = false;
+function paxaLoadAnalytics() {
+  gtag('consent', 'update', {
+    'ad_storage': 'granted',
+    'ad_user_data': 'granted',
+    'ad_personalization': 'granted',
+    'analytics_storage': 'granted'
+  });
+  if (paxaKlaviyoLoaded) return;
+  paxaKlaviyoLoaded = true;
+  var kl = document.createElement('script');
+  kl.async = true;
+  kl.type = 'text/javascript';
+  kl.src = 'https://static.klaviyo.com/onsite/js/R3fCTy/klaviyo.js?company_id=R3fCTy';
+  document.head.appendChild(kl);
+  !function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();
 }
 if (localStorage.getItem('paxa_cookie_consent') === 'accepted') {
   paxaLoadAnalytics();
 }
+document.addEventListener('click', function(e) {
+  var a = e.target.closest ? e.target.closest('a[href*="gumroad.com/l/"]') : null;
+  if (!a) return;
+  var product = a.href.indexOf('PAXA_Free') !== -1 ? 'free_2days'
+    : a.href.indexOf('PAXA-Fireworks') !== -1 ? 'fireworks'
+    : a.href.indexOf('PAXA-Solo') !== -1 ? 'solo' : 'other';
+  gtag('event', 'gumroad_click', {
+    'product': product,
+    'link_url': a.href,
+    'page_path': window.location.pathname
+  });
+});
+window.addEventListener('klaviyoForms', function(e) {
+  if (e.detail && e.detail.type === 'submit') {
+    gtag('event', 'generate_lead', {'method': 'klaviyo_form'});
+  }
+});
 </script>
 </head>
 <body>

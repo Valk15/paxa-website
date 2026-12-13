@@ -1340,3 +1340,26 @@ footer {
   .fw-stats .stat-card { padding: 28px 18px; }
   .fw-stats .stat-num { font-size: 40px; }
 }
+
+/* ── FIX BATCH 1: readable email form on dark backgrounds ── */
+.klaviyo-form-VqnERy label,
+.klaviyo-form-VqnERy p,
+.klaviyo-form-VqnERy span,
+.klaviyo-form-VqnERy div {
+  color: #F5F5F0 !important;
+}
+.klaviyo-form-VqnERy input[type="email"],
+.klaviyo-form-VqnERy input[type="text"] {
+  background: rgba(245,245,240,0.08) !important;
+  color: #F5F5F0 !important;
+  border: 0.5px solid rgba(245,245,240,0.35) !important;
+}
+.free-direct {
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(245,245,240,0.65);
+  text-align: center;
+}
+.free-direct a { color: #9FBF93; text-decoration: underline; }
+.popup-right .free-direct { text-align: left; }
