@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About PAXA — Science-Backed Dog Behaviour Guides</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="theme-color" content="#0A0A0A">
+<!-- Analytics and marketing scripts load only after cookie consent -->
+<script>
+/* Analytics: Google Consent Mode v2. GA4 loads with consent denied by
+   default (cookieless pings); full measurement + Klaviyo only after
+   the visitor accepts cookies. Gumroad clicks are tracked either way. */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.gtag = gtag;
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+gtag('js', new Date());
+gtag('config', 'G-E6VF2S1GQX');
+(function() {
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-E6VF2S1GQX';
+  document.head.appendChild(ga);
+})();
+var paxaKlaviyoLoaded = false;
+function paxaLoadAnalytics() {
+  gtag('consent', 'update', {
+    'ad_storage': 'granted',
+    'ad_user_data': 'granted',
+    'ad_personalization': 'granted',
+    'analytics_storage': 'granted'
+  });
+  if (paxaKlaviyoLoaded) return;
+  paxaKlaviyoLoaded = true;
+  var kl = document.createElement('script');
+  kl.async = true;
+  kl.type = 'text/javascript';
+  kl.src = 'https://static.klaviyo.com/onsite/js/R3fCTy/klaviyo.js?company_id=R3fCTy';
+  document.head.appendChild(kl);
+  !function(){if(!window.klaviyo){window._klOnsite=window._klOnsite||[];try{window.klaviyo=new Proxy({},{get:function(n,i){return"push"===i?function(){var n;(n=window._klOnsite).push.apply(n,arguments)}:function(){for(var n=arguments.length,o=new Array(n),w=0;w<n;w++)o[w]=arguments[w];var t="function"==typeof o[o.length-1]?o.pop():void 0,e=new Promise((function(n){window._klOnsite.push([i].concat(o,[function(i){t&&t(i),n(i)}]))}));return e}}})}catch(n){window.klaviyo=window.klaviyo||[],window.klaviyo.push=function(){var n;(n=window._klOnsite).push.apply(n,arguments)}}}}();
+}
+if (localStorage.getItem('paxa_cookie_consent') === 'accepted') {
+  paxaLoadAnalytics();
+}
+document.addEventListener('click', function(e) {
+  var a = e.target.closest ? e.target.closest('a[href*="gumroad.com/l/"]') : null;
+  if (!a) return;
+  var product = a.href.indexOf('PAXA_Free') !== -1 ? 'free_2days'
+    : a.href.indexOf('PAXA-Fireworks') !== -1 ? 'fireworks'
+    : a.href.indexOf('PAXA-Solo') !== -1 ? 'solo' : 'other';
+  gtag('event', 'gumroad_click', {
+    'product': product,
+    'link_url': a.href,
+    'page_path': window.location.pathname
+  });
+});
+window.addEventListener('klaviyoForms', function(e) {
+  if (e.detail && e.detail.type === 'submit') {
+    gtag('event', 'generate_lead', {'method': 'klaviyo_form'});
+  }
+});
+</script>
+<meta name="description" content="PAXA makes science-backed digital guides for dog separation anxiety and fireworks fear: PAXA Solo (£29) and PAXA Fireworks (£12), both with a 30-day money-back guarantee.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://paxapet.co.uk/about/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paxapet.co.uk/about/">
+<meta property="og:title" content="About PAXA — Science-Backed Dog Behaviour Guides">
+<meta property="og:description" content="How PAXA collects, uses, and protects your personal data in accordance with UK GDPR.">
+<meta property="og:image" content="https://paxapet.co.uk/og-image.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="About PAXA — Science-Backed Dog Behaviour Guides">
+<meta name="twitter:description" content="How PAXA collects, uses, and protects your personal data in accordance with UK GDPR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0A0A0A;
+  --bone: #F5F5F0;
+  --warm: #E8E0D5;
+  --sage: #4A6741;
+  --sage-light: #EAF3DE;
+  --sage-mid: #9FBF93;
+  --stone: #B8A898;
+  --stone-light: #D4CCC4;
+  --muted: #6B6860;
+  --white: #FFFFFF;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--sans);
+  background: var(--bone);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+nav {
+  padding: 24px 8vw;
+  border-bottom: 1px solid var(--warm);
+  background: var(--bone);
+}
+nav a {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+}
+.legal-wrap {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 72px 8vw 100px;
+}
+.legal-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 16px;
+}
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.legal-date {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 56px;
+}
+h2 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  margin-top: 48px;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+p {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+ul {
+  margin: 0 0 16px 20px;
+}
+ul li {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+a {
+  color: var(--sage);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+hr {
+  border: none;
+  border-top: 1px solid var(--warm);
+  margin: 48px 0;
+}
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 32px 8vw;
+  border-top: 1px solid var(--warm);
+  background: var(--bone);
+}
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-links a {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  text-decoration: none;
+}
+.footer-links a:hover { color: var(--ink); }
+/* ── COOKIE CONSENT BANNER ── */
+#paxa-cookie-banner {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 9999;
+  background: var(--ink);
+  color: var(--bone);
+  padding: 20px 8vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+}
+#paxa-cookie-banner.visible {
+  transform: translateY(0);
+}
+.cookie-banner-text {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(245,245,240,0.75);
+  flex: 1;
+  min-width: 200px;
+}
+.cookie-banner-text a {
+  color: var(--sage-mid);
+  text-decoration: none;
+}
+.cookie-banner-text a:hover { text-decoration: underline; }
+.cookie-banner-actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.cookie-btn-accept {
+  background: var(--sage);
+  color: var(--bone);
+  border: none;
+  padding: 10px 20px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.2s;
+}
+.cookie-btn-accept:hover { background: #3a5232; }
+.cookie-btn-decline {
+  background: transparent;
+  color: rgba(245,245,240,0.5);
+  border: 1px solid rgba(245,245,240,0.2);
+  padding: 10px 20px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: color 0.2s, border-color 0.2s;
+}
+.cookie-btn-decline:hover {
+  color: rgba(245,245,240,0.8);
+  border-color: rgba(245,245,240,0.4);
+}
+@media (max-width: 600px) {
+  #paxa-cookie-banner { flex-direction: column; align-items: flex-start; }
+  .cookie-banner-actions { width: 100%; }
+  .cookie-btn-accept, .cookie-btn-decline { flex: 1; text-align: center; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "url": "https://paxapet.co.uk/about/",
+  "name": "About PAXA",
+  "mainEntity": {
+    "@type": "Organization",
+    "name": "PAXA",
+    "url": "https://paxapet.co.uk/",
+    "email": "hello@paxapet.co.uk",
+    "slogan": "Peace for your pet. Science for you.",
+    "logo": "https://paxapet.co.uk/favicon.png"
+  }
+}
+</script>
+</head>
+<body>
+
+
+
+<nav>
+  <a href="/" class="nav-logo">PAXA</a>
+  <div class="nav-links">
+    <a href="/#how-it-works" class="nav-link">How it works</a>
+    <a href="/#whats-inside" class="nav-link">What's inside</a>
+    <a href="/#pricing" class="nav-link">Pricing</a>
+    <a href="/fireworks/" class="nav-link">Fireworks</a>
+    <a href="/blog/" class="nav-link">Blog</a>
+    <a href="mailto:hello@paxapet.co.uk" class="nav-link">Contact</a>
+  </div>
+  <a href="https://paxapet.gumroad.com/l/PAXA-Solo" target="_blank" class="nav-cta">
+    Start the protocol — £29 →
+  </a>
+</nav>
+
+<main style="max-width:760px;margin:0 auto;padding:140px 5vw 100px;">
+  <p style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--sage-mid);margin-bottom:16px;">About PAXA</p>
+  <h1 style="font-family:var(--serif);font-weight:300;font-size:clamp(36px,5vw,52px);line-height:1.1;margin-bottom:24px;">Peace for your pet.<br><em>Science for you.</em></h1>
+  <p style="font-size:17px;line-height:1.7;margin-bottom:20px;">PAXA makes science-backed digital guides for the two problems UK dog owners ask about most: separation anxiety and fear of fireworks. Our guides are written by the PAXA Pet team and built on published behavioural research, with sources linked so you can check every claim.</p>
+  <h2 style="font-family:var(--serif);font-weight:400;font-size:28px;margin:40px 0 16px;">Our method</h2>
+  <p style="font-size:16px;line-height:1.7;margin-bottom:20px;">We use systematic desensitisation and counter-conditioning: short, calm practice at a level your dog can cope with, built up gradually until being alone — or hearing a bang — feels safe. It is the approach with the strongest research support. We do not sell calming treats, dominance training, or overnight fixes, and we will tell you honestly when a problem needs your vet or a qualified behaviourist instead.</p>
+  <h2 style="font-family:var(--serif);font-weight:400;font-size:28px;margin:40px 0 16px;">Our guides</h2>
+  <p style="font-size:16px;line-height:1.7;margin-bottom:20px;"><strong>PAXA Solo</strong> is a 42-page, 30-day separation anxiety workbook (£29, 30-day money-back guarantee). Days 1 and 2 are free to download, no email needed, so you can try the method with your own dog first.</p>
+  <p style="font-size:16px;line-height:1.7;margin-bottom:20px;"><strong>PAXA Fireworks</strong> is a 28-page guide for dogs scared of fireworks (£12, 30-day money-back guarantee): a 72-hour countdown, an hour-by-hour night protocol, and an 8-week sound programme for next season.</p>
+  <h2 style="font-family:var(--serif);font-weight:400;font-size:28px;margin:40px 0 16px;">Contact</h2>
+  <p style="font-size:16px;line-height:1.7;">Questions about a guide, your order, or your dog? Email <a href="mailto:hello@paxapet.co.uk" style="color:var(--sage);">hello@paxapet.co.uk</a> and we will reply. You can also read our free guides on the <a href="/blog/" style="color:var(--sage);">PAXA blog</a>.</p>
+</main>
+
+
+
+<footer>
+  <a href="/" class="footer-logo">PAXA</a>
+  <p class="footer-tagline">Peace for your pet. Science for you.</p>
+  <div class="footer-links">
+    <a href="https://paxapet.gumroad.com/l/PAXA-Solo" target="_blank">Start the protocol — £29 →</a>
+    <a href="/fireworks/">Fireworks guide</a>
+    <a href="mailto:hello@paxapet.co.uk">Contact</a>
+    <a href="https://www.instagram.com/paxa.pet/" target="_blank">Instagram</a>
+    <a href="/about/">About PAXA</a>
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/terms.html">Terms &amp; Conditions</a>
+    <a href="/cookies.html">Cookie Policy</a>
+    <a href="/refund.html">Refund Policy</a>
+  </div>
+</footer>
+
+<!-- COOKIE CONSENT BANNER -->
+<div id="paxa-cookie-banner" role="region" aria-label="Cookie consent">
+  <p class="cookie-banner-text">
+    We use cookies for analytics and email personalisation. You can accept all cookies or continue with essential cookies only.
+    <a href="/cookies.html">Cookie Policy</a>
+  </p>
+  <div class="cookie-banner-actions">
+    <button class="cookie-btn-accept" id="cookieAccept">Accept all cookies</button>
+    <button class="cookie-btn-decline" id="cookieDecline">Essential only</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var banner = document.getElementById('paxa-cookie-banner');
+  var consent = localStorage.getItem('paxa_cookie_consent');
+  if (!consent) {
+    setTimeout(function() { banner.classList.add('visible'); }, 600);
+  }
+  document.getElementById('cookieAccept').addEventListener('click', function() {
+    localStorage.setItem('paxa_cookie_consent', 'accepted');
+    banner.classList.remove('visible');
+    paxaLoadAnalytics();
+  });
+  document.getElementById('cookieDecline').addEventListener('click', function() {
+    localStorage.setItem('paxa_cookie_consent', 'declined');
+    banner.classList.remove('visible');
+  });
+})();
+</script>
+
+</body>
+</html>
